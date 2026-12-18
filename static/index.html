@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aladdin365 Verification POC — Test Harness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a0f1d;
+      --card-bg: rgba(18, 26, 47, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.35);
+      --accent: #06b6d4;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.12) 0px, transparent 50%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 32px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 0 20px var(--primary-glow);
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .sub-head {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 10px var(--primary-glow);
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      background: rgba(10, 15, 29, 0.7);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    .btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), #2563eb);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s, box-shadow 0.2s;
+      box-shadow: 0 4px 15px var(--primary-glow);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: none;
+      border: 1px solid var(--card-border);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .badge-preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      margin-top: 10px;
+    }
+
+    .code-box {
+      background: #060913;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #38bdf8;
+      max-height: 380px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .quick-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 11px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .pill:hover {
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .consent-banner {
+      background: rgba(59, 130, 246, 0.08);
+      border-left: 3px solid var(--primary);
+      padding: 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="logo-area">
+      <div class="logo-badge">A3</div>
+      <div>
+        <h1>Aladdin365 Verification POC</h1>
+        <div class="sub-head">India Identity (DigiLocker + Selfie + Liveness)</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="grid-layout">
+    <!-- Left Column: Test Flow Simulator -->
+    <div class="card">
+      <div class="card-title">
+        <span>Identity Flow Simulator</span>
+        <span style="font-size: 12px; color: var(--accent);">DPDP Compliant</span>
+      </div>
+      <div class="card-desc">
+        Test DigiLocker consent, RapidFuzz name matching variations, and liveness scoring with automatic PII sanitization.
+      </div>
+
+      <div class="consent-banner">
+        <strong>DPDP Consent Notice:</strong> Zero storage of Aadhaar numbers, biometric face vectors, or raw document PDFs. Only cryptographic one-way hashes and verification tokens are persisted.
+      </div>
+
+      <div class="form-group">
+        <label>User Profile Name (Aladdin365)</label>
+        <input type="text" id="profileName" value="Amirtharaj Kumar" placeholder="e.g. Amirtharaj Kumar">
+      </div>
+
+      <label>Quick Preset Variations</label>
+      <div class="quick-pill-row">
+        <span class="pill" onclick="setNames('Amirtharaj Kumar', 'Amirtharaj Kumar')">Exact Match</span>
+        <span class="pill" onclick="setNames('Amirtharaj T K', 'T. K. Amirtharaj')">Initials (T K)</span>
+        <span class="pill" onclick="setNames('Dhashyanth Nedumaran', 'Nedumaran Dhashyanth')">Inverted Order</span>
+        <span class="pill" onclick="setNames('Dr. Amirtharaj Kumar', 'Amirtharaj Kumar')">Honorific (Dr.)</span>
+        <span class="pill" onclick="setAttack('Printed Photo Replay', 15.0, 92.0, true)">Spoof Attack</span>
+      </div>
+
+      <div class="form-group">
+        <label>Verified Name on Government Document</label>
+        <input type="text" id="verifiedName" value="Amirtharaj Kumar">
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div class="form-group">
+          <label>Provider</label>
+          <select id="providerSelect">
+            <option value="cashfree">Cashfree Secure ID</option>
+            <option value="hyperverge">HyperVerge</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Document Type</label>
+          <select id="docType">
+            <option value="AADHAAR">DigiLocker Aadhaar</option>
+            <option value="PAN">DigiLocker PAN</option>
+            <option value="DRIVING_LICENCE">Driving Licence</option>
+            <option value="PASSPORT">Passport</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div class="form-group">
+          <label>Liveness Score (%)</label>
+          <input type="number" id="livenessScore" value="95.5" min="0" max="100" step="0.5">
+        </div>
+        <div class="form-group">
+          <label>Face Match Score (%)</label>
+          <input type="number" id="faceMatchScore" value="92.0" min="0" max="100" step="0.5">
+        </div>
+      </div>
+
+      <button class="btn" id="runBtn" onclick="executeVerification()">
+        Execute Verification Test
+      </button>
+    </div>
+
+    <!-- Right Column: Verification Results & Sanitized Token Inspection -->
+    <div class="card">
+      <div class="card-title">
+        <span>Verification Outcome</span>
+        <span id="verdictBadge" class="badge-preview" style="display: none;">Verified</span>
+      </div>
+      <div class="card-desc">
+        Real-time telemetry showing RapidFuzz match ratio, liveness decision, and strict DPDP sanitized JSON token.
+      </div>
+
+      <div id="outputBox" class="code-box">// Awaiting test trigger...
+// Click 'Execute Verification Test' to run live simulation.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function setNames(profile, verified) {
+    document.getElementById('profileName').value = profile;
+    document.getElementById('verifiedName').value = verified;
+    document.getElementById('livenessScore').value = 96.0;
+    document.getElementById('faceMatchScore').value = 94.0;
+  }
+
+  function setAttack(name, liveness, face, spoof) {
+    document.getElementById('livenessScore').value = liveness;
+    document.getElementById('faceMatchScore').value = face;
+    alert(`Loaded attack scenario: ${name}. Liveness set to ${liveness}%. Expected outcome: REJECT_FRAUD.`);
+  }
+
+  async function executeVerification() {
+    const btn = document.getElementById('runBtn');
+    const outputBox = document.getElementById('outputBox');
+    const badge = document.getElementById('verdictBadge');
+
+    btn.innerText = 'Verifying with Provider...';
+    btn.disabled = true;
+
+    const profileName = document.getElementById('profileName').value;
+    const verifiedName = document.getElementById('verifiedName').value;
+    const provider = document.getElementById('providerSelect').value;
+    const docType = document.getElementById('docType').value;
+    const liveness = parseFloat(document.getElementById('livenessScore').value);
+    const faceMatch = parseFloat(document.getElementById('faceMatchScore').value);
+    const isSpoof = liveness < 70.0;
+
+    try {
+      // 1. Initiate session
+      const initRes = await fetch(`/api/v1/identity/initiate?provider_name=${provider}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          user_id: 'demo_user_' + Math.floor(Math.random() * 10000),
+          profile_name: profileName,
+          preferred_document: docType,
+          consent_given: true
+        })
+      });
+      const sessionData = await initRes.json();
+
+      // 2. Post callback
+      const cbRes = await fetch(`/api/v1/identity/callback?provider_name=${provider}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          session_id: sessionData.session_id,
+          user_id: sessionData.user_id,
+          profile_name: profileName,
+          raw_payload: {
+            reference_id: 'GOV_REF_' + sessionData.user_id,
+            verified_name: verifiedName,
+            document_type: docType,
+            liveness_score: liveness,
+            face_match_score: faceMatch,
+            is_spoof: isSpoof,
+            // Testing that any raw PII leaks are purged by sanitizer
+            raw_aadhaar_number: '5482 1111 2222',
+            selfie_image_stream: 'base64_binary_purged'
+          }
+        })
+      });
+
+      const result = await cbRes.json();
+      outputBox.innerText = JSON.stringify(result, null, 2);
+
+      badge.style.display = 'inline-flex';
+      if (result.overall_verdict === 'PASS') {
+        badge.innerText = 'PASS — Verified Level 1 Badge (5/100)';
+        badge.style.color = '#10b981';
+        badge.style.background = 'rgba(16, 185, 129, 0.15)';
+        badge.style.borderColor = 'rgba(16, 185, 129, 0.3)';
+      } else if (result.overall_verdict === 'REJECT_FRAUD') {
+        badge.innerText = 'REJECTED — Presentation Attack / Spoof Caught';
+        badge.style.color = '#ef4444';
+        badge.style.background = 'rgba(239, 68, 68, 0.15)';
+        badge.style.borderColor = 'rgba(239, 68, 68, 0.3)';
+      } else {
+        badge.innerText = 'MANUAL REVIEW — Name / Doc Variance';
+        badge.style.color = '#f59e0b';
+        badge.style.background = 'rgba(245, 158, 11, 0.15)';
+        badge.style.borderColor = 'rgba(245, 158, 11, 0.3)';
+      }
+
+    } catch (err) {
+      outputBox.innerText = '// Error during request: ' + err.message;
+    } finally {
+      btn.innerText = 'Execute Verification Test';
+      btn.disabled = false;
+    }
+  }
+</script>
+
+</body>
+</html>
